@@ -11,7 +11,6 @@ import requests
 from ltspice import Ltspice
 from matplotlib.patches import Circle, Rectangle
 
-
 #####
 # GCODE SHIT
 #####
@@ -38,9 +37,11 @@ def column_to_x(col_f, pitch=2.54):
     """Convert column index to X coordinate."""
     return col_f * pitch
 
+
 def row_to_y(row, pitch=2.54):
     """Convert row index to Y coordinate."""
     return row * pitch
+
 
 def convertCornersToCenter(corners):
     """Calculate center point from corner coordinates."""
@@ -50,6 +51,7 @@ def convertCornersToCenter(corners):
     avg_y = sum(p[1] for p in corners) / len(corners)
     return avg_x, avg_y
 
+
 def convertCenterToNominal(centers):
     """Convert center coordinates to nominal board coordinates."""
     nominals = {}
@@ -57,6 +59,7 @@ def convertCenterToNominal(centers):
         for center in part:
             nominals[name] = (column_to_x(center[0]), row_to_y(center[1]))
     return nominals
+
 
 def generate_gcode_from_solution(solution: dict) -> str:
     """
@@ -303,6 +306,7 @@ def execute_gcode_script(gcode: str, delay_between: float = 0.0) -> bool:
             time.sleep(delay_between)
 
     return True
+
 
 def formatSSEMessage(event) -> str:
     return f"data: {json.dumps(event)}\n\n"
@@ -610,7 +614,7 @@ class Breadboard:
 
             for h in ordered:
                 typ, _ = self.occ[h]
-                is_thing = (typ in ("comp_pin", "wire_end"))
+                is_thing = typ in ("comp_pin", "wire_end")
                 if is_thing:
                     thing_count += 1
                     # No adjacency allowed
@@ -1354,23 +1358,27 @@ class PnR:
             self.bb.rebuild_union_find(self.nets)
 
             for net in self.nets.values():
-                print(f"[DEBUG] Routing net '{net.name}': {len(net.terms)} terms, anchors={net.fixed_anchors}")
+                print(
+                    f"[DEBUG] Routing net '{net.name}': {len(net.terms)} terms, anchors={net.fixed_anchors}"
+                )
                 self.dbg.p(f"route net {net.name}")
                 if not self.route_net(net):
                     print(f"[ERROR] Failed to route net '{net.name}'")
                     return False
 
             if self.shorts_exist():
-                print(f"[ERROR] Short circuit detected after routing!")
+                print("[ERROR] Short circuit detected after routing!")
                 self.dbg.p("Short exists")
                 return False
 
-            print(f"[SUCCESS] Routing complete, no shorts detected")
+            print("[SUCCESS] Routing complete, no shorts detected")
             return True
 
         comp = ordered_comps[idx]
         candidates = comp.legal_placements(self.bb)
-        print(f"[DEBUG] Placing {comp.name} ({comp.net_a} <-> {comp.net_b}): {len(candidates)} legal placements")
+        print(
+            f"[DEBUG] Placing {comp.name} ({comp.net_a} <-> {comp.net_b}): {len(candidates)} legal placements"
+        )
 
         candidates.sort(key=lambda plc: self.placement_score(comp, plc))
 

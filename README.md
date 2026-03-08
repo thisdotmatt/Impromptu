@@ -1,7 +1,8 @@
 # Impromptu
-Impromptu is an automatic circuit prototyper that turns natural language prompts into working breadboard circuits. It combines AI-driven circuit design with a custom pick-and-place machine, making circuit building easy for everyone.
+Impromptu is an automatic circuit prototyper that turns natural language prompts into working breadboard circuits. It combines AI-driven circuit design with a custom pick-and-place machine, making circuit building easy for everyone. You can find our images and videos of our demo [here](https://drive.google.com/drive/folders/1bJQ3Fg68RTEXRJWO9ohXb8oNNimG6j_V). Below, you can see a video of an LED circuit being built after starting with the prompt "I need a green light for Christmas." All circuit design, validation, routing, and placement was completed with 0 human intervention.
 
-https://github.com/user-attachments/assets/af829149-51b6-4d58-9f37-0a1cd9a2d0af
+https://github.com/user-attachments/assets/27d6c438-103f-4351-b8cf-1d1348565677
+
 
 ## 📑 Table of Contents
 
@@ -72,10 +73,4 @@ You can find the relevant documentation [here](docs/docs.md).
 
 ## 🤝 Contributing
 
-Contributions are welcome - to add a feature, create a new branch or fork this repository, and then file a pull request once your feature is complete.
-
-Testing the local API can be done via terminal with the command:
-
-```bash
-curl --no-buffer -X POST -H "Content-Type: application/json" -d "{\"userInput\":\"Blink an LED\",\"conversationContext\":\"some prior messages\",\"selectedModel\":\"gpt-4\",\"retryFromStage\":\"spec_generation\"}" http://127.0.0.1:8000/create/test-run
-```
+Contributions are welcome - to add a feature, create a new branch or fork this repository, and then file a pull request once your feature is complete. Feel free to open an issue for any problems getting started with Impromptu or for any further suggestions to improve the project.

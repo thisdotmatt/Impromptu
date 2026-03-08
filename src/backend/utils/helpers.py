@@ -52,7 +52,6 @@ def column_to_x(col_f, pitch=2.54):
     return (col_f - 0.2) * pitch
 
 
-
 def row_to_y(row, pitch=2.54):
     """Convert row index to Y coordinate."""
     return row * pitch
